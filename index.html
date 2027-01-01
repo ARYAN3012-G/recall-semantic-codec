@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall: keep the meaning of a lecture, not every pixel</title>
+<meta name="description" content="Recall stores a lecture's slides, voice and speaker motion in one small file, then AI rebuilds the video. By Team Astra, IIITDM Kurnool.">
+<meta name="theme-color" content="#0f3d3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f3d3a'/%3E%3Cpath d='M3 3h6v2H3zM3 7h4v2H3zM11 3h2v4h-2zM3 11h10v2H3z' fill='%23f2b134'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="name" href="#top" translate="no">Recall</a>
+  <div class="pick" role="group" aria-label="Choose a lecture" id="lectures"></div>
+  <a class="code" href="https://github.com/ARYAN3012-G/recall-semantic-codec">Code on GitHub</a>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <h1>Keep the meaning of a lecture, not every pixel</h1>
+      <p>Recall stores the slides, the voice and the speaker’s motion in one small file. AI then rebuilds the video from that file alone.</p>
+      <div class="actions">
+        <a class="button" href="#watch">Watch the comparison</a>
+        <a class="link" href="https://github.com/ARYAN3012-G/recall-semantic-codec/blob/main/docs/REPORT.md">Read the report</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <canvas id="tiles" width="1020" height="720" role="img" aria-label="A lecture drawn as square tiles. Only the slide text, chart, speaker and voice stay lit."></canvas>
+      <div class="switch" role="group" aria-label="What to keep">
+        <button type="button" data-keep="all" aria-pressed="false">Every pixel</button>
+        <button type="button" data-keep="meaning" aria-pressed="true">Only the meaning</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="watch" id="watch">
+    <div class="head">
+      <h2>Original and rebuilt, played together</h2>
+      <div class="switch" role="group" aria-label="View">
+        <button type="button" data-view="side" aria-pressed="true">Side by side</button>
+        <button type="button" data-view="wipe" aria-pressed="false">Wipe</button>
+        <button type="button" data-view="face" aria-pressed="false">Face close-up</button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" data-view="side">
+      <figure class="v-original"><video id="original" playsinline preload="auto" width="1280" height="720" aria-label="Original lecture"></video><figcaption>Original</figcaption></figure>
+      <figure class="v-rebuilt"><video id="rebuilt" playsinline preload="auto" width="1280" height="720" aria-label="Lecture rebuilt by Recall"></video><figcaption>Rebuilt by AI from <span id="pkg"></span></figcaption></figure>
+      <div class="v-face">
+        <video id="face" playsinline muted preload="auto" aria-label="Close-up of the speaker: original, Recall and AV1"></video>
+        <div class="face-labels"><span>Original</span><span>Recall<small id="faceRecall"></small></span><span>AV1<small id="faceAv1"></small></span></div>
+      </div>
+      <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Move between original and rebuilt">
+    </div>
+
+    <p class="caption" id="caption" aria-hidden="true"></p>
+
+    <div class="controls">
+      <button type="button" class="play" id="play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="playIcon" d="M7 4v16l13-8z" fill="currentColor"/></svg><span id="playText">Play</span></button>
+      <span class="time"><span id="now">0:00</span> / <span id="len">0:00</span></span>
+      <div class="switch" role="group" aria-label="Sound">
+        <button type="button" data-sound="original" aria-pressed="false">Original voice</button>
+        <button type="button" data-sound="rebuilt" aria-pressed="true">Rebuilt voice</button>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <canvas id="line" tabindex="0" role="slider" aria-label="Lecture position" aria-valuemin="0"></canvas>
+      <p>The curve shows how important each moment is. Dots show where head motion is stored. Recall places more dots near slide changes, key words and emphasis. Click the curve to jump.</p>
+    </div>
+  </section>
+
+  <section class="package">
+    <div class="package-text">
+      <h2><span id="totalKb"></span> for the whole lecture</h2>
+      <p>One square is one kilobyte. The slides are lossless, the voice is the speaker’s own, and everything that moves the face fits in <span id="motionKb"></span>.</p>
+      <ul class="legend" id="legend"></ul>
+      <p class="quiet">If the size limit is below <span id="minKb"></span>, Recall reports the minimum and drops nothing. With near-lossless slides, the same lecture takes <span id="compactKb"></span>.</p>
+    </div>
+    <div class="squares" id="squares" role="img"></div>
+  </section>
+
+  <section class="spend">
+    <h2>More data where the meaning is</h2>
+    <p class="lead">The encoder previews its own result, finds where the important moments look wrong, and stores motion there first. This is our contribution. All three methods below use exactly the same number of bytes.</p>
+    <div class="spend-tool">
+      <div class="switch" role="group" aria-label="Motion samples stored" id="budgets"></div>
+      <div class="bars" id="bars"></div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+    <p class="quiet">Motion error at the most important quarter of frames, as scored by our own importance measure. Across three test lectures and four sizes, ours is lowest in <strong id="wins"></strong>.</p>
+  </section>
+
+  <section class="codecs">
+    <div class="head">
+      <h2>Compared with AV1 and H.264</h2>
+      <div class="switch" role="group" aria-label="Measure">
+        <button type="button" data-metric="lip_correlation" aria-pressed="true">Lip match</button>
+        <button type="button" data-metric="identity" aria-pressed="false">Face identity</button>
+        <button type="button" data-metric="pose_deg" aria-pressed="false">Head pose error</button>
+      </div>
+    </div>
+    <p class="lead" id="metricText"></p>
+    <div class="plot"><svg id="plot" role="img"></svg></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Full comparison table"><table id="table"></table></div>
+    <p class="quiet">Every size includes the same 16&nbsp;kbps speech. Lip and pose scores use LivePortrait’s own extractor, which may favour Recall. Identity uses a separate model, SFace.</p>
+  </section>
+
+  <section class="limits">
+    <h2>What it cannot do yet</h2>
+    <dl>
+      <div><dt>Play in real time</dt><dd>Decoding takes about <span id="decode"></span> times the video length on a laptop RTX&nbsp;4070.</dd></div>
+      <div><dt>Rebuild hands or a moving camera</dt><dd>It expects one front-facing speaker in a fixed box.</dd></div>
+      <div><dt>Shrink photo-heavy slides losslessly</dt><dd>The theatre lecture needs 1,311&nbsp;KB, or 596&nbsp;KB with near-lossless slides.</dd></div>
+      <div><dt>Match AV1 on head position</dt><dd>Small head movements are smoothed, and the face has a slight pink tint.</dd></div>
+    </dl>
+  </section>
+
+  <section class="run">
+    <h2>Three commands</h2>
+    <div class="term">
+      <pre><code translate="no">python -m recall encode lecture.mp4 lecture.recall --box 982,0,298,168 --budget 462000
+python -m recall inspect lecture.recall
+python -m recall decode lecture.recall rebuilt.mp4</code></pre>
+      <button type="button" id="copy">Copy commands</button>
+    </div>
+    <p class="quiet">Needs Python 3.10 and an NVIDIA GPU with 6&nbsp;GB. Setup steps are in the <a href="https://github.com/ARYAN3012-G/recall-semantic-codec#run-it">README</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <p class="foot-name">Team Astra, IIITDM Kurnool</p>
+    <ul>
+      <li>G. Deepak Desai<span>Encoding and allocation</span></li>
+      <li>G. Aryan Rajesh<span>Reconstruction and sync</span></li>
+      <li>A. Manoj Kumar<span>Integration and evaluation</span></li>
+    </ul>
+  </div>
+  <p class="credit">SIC GenAI Hackathon, Problem 3: Semantic Media Codec. Lecture clips are from <a href="https://video.fosdem.org/2021/">FOSDEM 2021</a>, <a href="https://creativecommons.org/licenses/by/2.0/be/deed.en">CC BY 2.0 BE</a>, trimmed and re-encoded. Rebuilt speakers are AI reconstructions that replay the original talk. Speakers and FOSDEM do not endorse this project.</p>
+</footer>
+<script src="web/data.js"></script>
+<script src="web/app.js"></script>
+</body>
+</html>

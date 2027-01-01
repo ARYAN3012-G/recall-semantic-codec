@@ -19,6 +19,8 @@ speaker and compact motion data. A separate decoder rebuilds a continuous, playa
 **Our contribution** is the allocation loop. It weights reconstruction error by semantic importance: slide changes, key words, numbers,
 negations, vocal emphasis and pauses. If a budget is too small for the slides and speech, Recall reports the minimum size and drops nothing.
 
+**[Interactive website](index.html):** download the repository and open `index.html`. It plays the original and rebuilt lectures together, and needs no installation.
+
 ## Results
 
 ![Motion error at important moments](results/allocation_error.png)
@@ -51,7 +53,8 @@ python -m unittest discover tests                    # fast tests, no GPU
 python scripts/analyse_clips.py                      # analysis and codec baselines
 python scripts/evaluate.py query_optimization theatre_registers oracle_migration
 python scripts/figures.py
-streamlit run app.py                                 # demo
+python scripts/make_site.py                          # website data, then open index.html
+streamlit run app.py                                 # plain results viewer
 ```
 
 ## Limits
