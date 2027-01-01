@@ -25,7 +25,9 @@ negations, vocal emphasis and pauses. If a budget is too small for the slides an
 ![Size against quality](results/size_quality.png)
 ![Allocation timeline](results/query_optimization_timeline.png)
 
-Full numbers are in [`results/`](results). Two clips were used for tuning and three other clips for testing.
+Full numbers are in the [technical report](docs/REPORT.md) and [`results/`](results). Two clips were used for tuning and three other clips for testing.
+
+**See also:** [slides](Recall_Team_Astra.pptx) · [demo video](Recall_Demo.mp4) · [proposal](proposal/recall_proposal.tex)
 
 ## Run it
 

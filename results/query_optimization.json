@@ -2,11 +2,12 @@
  "clip": "query_optimization",
  "seconds": 67.9,
  "encoder_s": {
-  "slides": 16.5,
-  "transcript": 21.98,
-  "speech": 2.28,
-  "motion": 17.93,
-  "assets": 2.2
+  "slides": 9.11,
+  "transcript": 11.84,
+  "speech": 3.69,
+  "motion": 13.05,
+  "assets": 1.07,
+  "allocation": 0.16
  },
  "checks": {
   "slides_lossless": true,

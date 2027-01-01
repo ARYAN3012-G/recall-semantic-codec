@@ -1,0 +1,253 @@
+{
+ "clip": "oracle_migration",
+ "seconds": 68.0,
+ "encoder_s": {
+  "slides": 8.38,
+  "transcript": 12.38,
+  "speech": 3.79,
+  "motion": 10.39,
+  "assets": 0.8,
+  "allocation": 0.19
+ },
+ "checks": {
+  "slides_lossless": true,
+  "slides_min_psnr": 99,
+  "slide_states": 2,
+  "transitions_in_order": true,
+  "speech_duration_error_s": 0.0
+ },
+ "minimum_bytes": 506546,
+ "allocation": [
+  {
+   "extra": 500,
+   "method": "uniform",
+   "bytes": 507032,
+   "samples": 29,
+   "error": 1.0286,
+   "weighted": 0.9608,
+   "important": 0.7795
+  },
+  {
+   "extra": 500,
+   "method": "reconstruction",
+   "bytes": 507032,
+   "samples": 29,
+   "error": 0.8116,
+   "weighted": 0.7448,
+   "important": 0.5311
+  },
+  {
+   "extra": 500,
+   "method": "semantic",
+   "bytes": 507032,
+   "samples": 29,
+   "error": 0.8088,
+   "weighted": 0.7091,
+   "important": 0.4328
+  },
+  {
+   "extra": 1000,
+   "method": "uniform",
+   "bytes": 507536,
+   "samples": 57,
+   "error": 0.5562,
+   "weighted": 0.5311,
+   "important": 0.396
+  },
+  {
+   "extra": 1000,
+   "method": "reconstruction",
+   "bytes": 507536,
+   "samples": 57,
+   "error": 0.3672,
+   "weighted": 0.3597,
+   "important": 0.3011
+  },
+  {
+   "extra": 1000,
+   "method": "semantic",
+   "bytes": 507536,
+   "samples": 57,
+   "error": 0.3285,
+   "weighted": 0.2995,
+   "important": 0.2247
+  },
+  {
+   "extra": 2000,
+   "method": "uniform",
+   "bytes": 508544,
+   "samples": 113,
+   "error": 0.135,
+   "weighted": 0.1311,
+   "important": 0.1153
+  },
+  {
+   "extra": 2000,
+   "method": "reconstruction",
+   "bytes": 508544,
+   "samples": 113,
+   "error": 0.1076,
+   "weighted": 0.1038,
+   "important": 0.0916
+  },
+  {
+   "extra": 2000,
+   "method": "semantic",
+   "bytes": 508544,
+   "samples": 113,
+   "error": 0.1139,
+   "weighted": 0.1049,
+   "important": 0.0787
+  },
+  {
+   "extra": 4000,
+   "method": "uniform",
+   "bytes": 510542,
+   "samples": 224,
+   "error": 0.0475,
+   "weighted": 0.0471,
+   "important": 0.0485
+  },
+  {
+   "extra": 4000,
+   "method": "reconstruction",
+   "bytes": 510542,
+   "samples": 224,
+   "error": 0.0359,
+   "weighted": 0.0356,
+   "important": 0.035
+  },
+  {
+   "extra": 4000,
+   "method": "semantic",
+   "bytes": 510542,
+   "samples": 224,
+   "error": 0.0381,
+   "weighted": 0.0359,
+   "important": 0.0315
+  }
+ ],
+ "rendered_methods": {
+  "uniform": {
+   "pose_deg": 2.405,
+   "pose_deg_important": 2.227,
+   "mouth": 3.18
+  },
+  "reconstruction": {
+   "pose_deg": 2.206,
+   "pose_deg_important": 1.899,
+   "mouth": 3.15
+  },
+  "semantic": {
+   "pose_deg": 2.23,
+   "pose_deg_important": 1.761,
+   "mouth": 3.08
+  }
+ },
+ "decoder": {
+  "frames": 1700,
+  "frozen_frames": 0,
+  "seconds": 166.2,
+  "real_time_factor": 2.44,
+  "peak_gpu_gb": 4.31
+ },
+ "systems": [
+  {
+   "system": "recall lossless slides",
+   "bytes": 507536,
+   "identity": 0.83,
+   "slide_ssim": 0.9986,
+   "pose_deg": 2.316,
+   "pose_deg_important": 1.876,
+   "mouth": 3.44,
+   "lip_lag_ms": 0,
+   "lip_correlation": 0.938,
+   "jitter_vs_original": 0.39,
+   "frozen_s": 0.04
+  },
+  {
+   "system": "recall compact slides (q90)",
+   "bytes": 332930,
+   "identity": 0.83,
+   "slide_ssim": 0.9984,
+   "pose_deg": 2.316,
+   "pose_deg_important": 1.876,
+   "mouth": 3.44,
+   "lip_lag_ms": 0,
+   "lip_correlation": 0.938,
+   "jitter_vs_original": 0.39,
+   "frozen_s": 0.04
+  },
+  {
+   "system": "h264 crf 26",
+   "bytes": 1056678,
+   "encode_s": 5.0,
+   "identity": 0.907,
+   "slide_ssim": 0.998,
+   "pose_deg": 0.651,
+   "pose_deg_important": 0.672,
+   "mouth": 2.41,
+   "lip_lag_ms": 0,
+   "lip_correlation": 0.951,
+   "jitter_vs_original": 1.06,
+   "frozen_s": 0.12
+  },
+  {
+   "system": "h264 crf 35",
+   "bytes": 632449,
+   "encode_s": 4.7,
+   "identity": 0.684,
+   "slide_ssim": 0.9922,
+   "pose_deg": 1.268,
+   "pose_deg_important": 1.328,
+   "mouth": 5.13,
+   "lip_lag_ms": 0,
+   "lip_correlation": 0.8,
+   "jitter_vs_original": 1.22,
+   "frozen_s": 0.12
+  },
+  {
+   "system": "av1 crf 40",
+   "bytes": 550165,
+   "encode_s": 46.2,
+   "identity": 0.878,
+   "slide_ssim": 0.999,
+   "pose_deg": 0.774,
+   "pose_deg_important": 0.759,
+   "mouth": 2.79,
+   "lip_lag_ms": 0,
+   "lip_correlation": 0.875,
+   "jitter_vs_original": 1.01,
+   "frozen_s": 0.16
+  },
+  {
+   "system": "av1 crf 52",
+   "bytes": 413707,
+   "encode_s": 45.0,
+   "identity": 0.736,
+   "slide_ssim": 0.9982,
+   "pose_deg": 1.178,
+   "pose_deg_important": 1.123,
+   "mouth": 4.63,
+   "lip_lag_ms": 0,
+   "lip_correlation": 0.738,
+   "jitter_vs_original": 1.1,
+   "frozen_s": 0.0
+  },
+  {
+   "system": "av1 crf 63",
+   "bytes": 308635,
+   "encode_s": 37.3,
+   "identity": 0.371,
+   "slide_ssim": 0.9915,
+   "pose_deg": 2.951,
+   "pose_deg_important": 2.984,
+   "mouth": 14.85,
+   "lip_lag_ms": -40,
+   "lip_correlation": 0.295,
+   "jitter_vs_original": 1.11,
+   "frozen_s": 0.24
+  }
+ ],
+ "wer_vs_original_audio_asr": 0.0068
+}
