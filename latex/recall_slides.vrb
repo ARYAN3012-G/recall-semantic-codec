@@ -1,0 +1,16 @@
+\frametitle{Three commands: encode, inspect, decode}
+\begin{columns}[c,onlytextwidth]
+\column{.6\textwidth}
+\begingroup\setlength{\fboxsep}{2.5mm}\colorbox{deep}{\parbox{\dimexpr\linewidth-2\fboxsep}{\ttfamily\footnotesize\color{white}
+{\color{gold}python -m recall encode}\\\hspace*{4mm}lecture.mp4 lecture.recall\\\hspace*{4mm}-{}-box ... -{}-budget 462000\\
+{\color{gold}python -m recall inspect} lecture.recall\\
+{\color{gold}python -m recall decode}\\\hspace*{4mm}lecture.recall rebuilt.mp4}}\endgroup\\[2.5mm]
+{\footnotesize\begin{tabular}{@{}ll@{}}\toprule \textbf{Module} & \textbf{Job}\\\midrule
+slides.py & Find slide states; store changed regions\\ importance.py & Score each frame for meaning\\ allocate.py & Three methods behind one interface\\
+motion.py & Pack motion into 18-byte samples\\ decode.py & Rebuild the video from the package\\\bottomrule\end{tabular}}
+\column{.35\textwidth}
+\newcommand{\st}[2]{\begin{minipage}[c]{.3\linewidth}\rmfamily\bfseries\Huge\color{hot}##1\end{minipage}\begin{minipage}[c]{.68\linewidth}\small\raggedright ##2\end{minipage}}
+\st{13}{automated tests, including exact budget and lossless slides}\\[6mm]
+\st{5}{speakers: 2 clips for tuning, 3 held out for testing}\\[6mm]
+\st{0}{frames where the decoder fell back to a still image, in three test lectures}
+\end{columns}

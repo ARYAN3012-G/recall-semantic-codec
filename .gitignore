@@ -5,3 +5,9 @@ runs/
 __pycache__/
 *.pyc
 .streamlit/
+latex/*.aux
+latex/*.log
+latex/*.nav
+latex/*.out
+latex/*.snm
+latex/*.toc

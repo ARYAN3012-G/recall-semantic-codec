@@ -27,7 +27,7 @@ negations, vocal emphasis and pauses. If a budget is too small for the slides an
 
 Full numbers are in the [technical report](docs/REPORT.md) and [`results/`](results). Two clips were used for tuning and three other clips for testing.
 
-**See also:** [slides](Recall_Team_Astra.pptx) · [demo video](Recall_Demo.mp4) · [proposal](proposal/recall_proposal.tex)
+**See also:** [slides](Recall_Team_Astra.pptx) ([PDF](Recall_Team_Astra.pdf)) · [demo video](Recall_Demo.mp4) · [proposal](proposal/recall_proposal.tex)
 
 ## Run it
 
@@ -57,7 +57,7 @@ streamlit run app.py                                 # demo
 ## Limits
 
 - Fixed layout only: one mostly front-facing speaker in a box whose position is given with `--box`. Hands and moving cameras are not reproduced.
-- Decoding is offline: about 2.4 times the video length on an RTX 4070 Laptop GPU.
+- Decoding is offline: about 2.5 times the video length on an RTX 4070 Laptop GPU.
 - AV1 can reach smaller files than Recall, with lower face quality, and keeps head pose more exactly at similar sizes.
 - Lip and pose scores use LivePortrait's own motion extractor, which may favour Recall. Identity uses a separate model (SFace).
 - Model weights are shared and are not counted in package size.

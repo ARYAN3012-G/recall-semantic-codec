@@ -6,8 +6,7 @@
   "transcript": 11.84,
   "speech": 3.69,
   "motion": 13.05,
-  "assets": 1.07,
-  "allocation": 0.16
+  "assets": 1.07
  },
  "checks": {
   "slides_lossless": true,
@@ -147,8 +146,8 @@
  "decoder": {
   "frames": 1698,
   "frozen_frames": 0,
-  "seconds": 161.8,
-  "real_time_factor": 2.38,
+  "seconds": 170.9,
+  "real_time_factor": 2.52,
   "peak_gpu_gb": 4.3
  },
  "systems": [
@@ -157,11 +156,11 @@
    "bytes": 461212,
    "identity": 0.896,
    "slide_ssim": 0.9994,
-   "pose_deg": 1.144,
-   "pose_deg_important": 1.202,
+   "pose_deg": 1.138,
+   "pose_deg_important": 1.181,
    "mouth": 3.49,
    "lip_lag_ms": 0,
-   "lip_correlation": 0.964,
+   "lip_correlation": 0.962,
    "jitter_vs_original": 0.41,
    "frozen_s": 0.0
   },
@@ -170,11 +169,11 @@
    "bytes": 379663,
    "identity": 0.896,
    "slide_ssim": 0.9991,
-   "pose_deg": 1.144,
-   "pose_deg_important": 1.202,
+   "pose_deg": 1.138,
+   "pose_deg_important": 1.181,
    "mouth": 3.49,
    "lip_lag_ms": 0,
-   "lip_correlation": 0.964,
+   "lip_correlation": 0.962,
    "jitter_vs_original": 0.41,
    "frozen_s": 0.0
   },

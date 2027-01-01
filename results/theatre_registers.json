@@ -6,8 +6,7 @@
   "transcript": 12.0,
   "speech": 3.95,
   "motion": 12.14,
-  "assets": 4.41,
-  "allocation": 0.2
+  "assets": 4.41
  },
  "checks": {
   "slides_lossless": true,
@@ -147,35 +146,35 @@
  "decoder": {
   "frames": 1720,
   "frozen_frames": 0,
-  "seconds": 161.5,
-  "real_time_factor": 2.35,
-  "peak_gpu_gb": 4.31
+  "seconds": 170.5,
+  "real_time_factor": 2.48,
+  "peak_gpu_gb": 4.3
  },
  "systems": [
   {
    "system": "recall lossless slides",
    "bytes": 1310975,
-   "identity": 0.875,
+   "identity": 0.877,
    "slide_ssim": 0.9966,
-   "pose_deg": 1.04,
-   "pose_deg_important": 1.031,
-   "mouth": 3.3,
+   "pose_deg": 1.06,
+   "pose_deg_important": 1.095,
+   "mouth": 3.77,
    "lip_lag_ms": 0,
-   "lip_correlation": 0.971,
-   "jitter_vs_original": 0.29,
+   "lip_correlation": 0.961,
+   "jitter_vs_original": 0.3,
    "frozen_s": 0.0
   },
   {
    "system": "recall compact slides (q90)",
    "bytes": 595767,
-   "identity": 0.875,
+   "identity": 0.877,
    "slide_ssim": 0.9946,
-   "pose_deg": 1.04,
-   "pose_deg_important": 1.031,
-   "mouth": 3.3,
+   "pose_deg": 1.06,
+   "pose_deg_important": 1.095,
+   "mouth": 3.77,
    "lip_lag_ms": 0,
-   "lip_correlation": 0.971,
-   "jitter_vs_original": 0.29,
+   "lip_correlation": 0.961,
+   "jitter_vs_original": 0.3,
    "frozen_s": 0.0
   },
   {

@@ -94,5 +94,16 @@ class Semantics(unittest.TestCase):
             self.assertTrue(np.array_equal(x, y))
 
 
+class Decoder(unittest.TestCase):
+    def test_old_slide_does_not_leak_around_the_speaker(self):
+        from recall.decode import place
+        slide = np.full((60, 80, 3), 200, np.uint8); slide[20:50, 30:70] = 0
+        patch = np.full((30, 40, 3), 9, np.uint8)                     # 9 = leaked old slide in the ring
+        patch[2:-2, 2:-2] = 77
+        out = place(slide, patch, (30, 20, 40, 30))
+        self.assertFalse((out == 9).any())
+        self.assertTrue((out[22:48, 32:68] == 77).all())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -99,15 +99,15 @@ After rendering, semantic beats uniform on all three clips. Against reconstructi
 | Query optimization | av1 crf 40 | 562 | 0.999 | 0.90 | 0.90 | 0 | 0.53 | 0.77 | 0.00 |
 | Query optimization | av1 crf 52 | 427 | 0.999 | 0.81 | 0.81 | 0 | 0.72 | 0.79 | 0.00 |
 | Query optimization | av1 crf 63 | 325 | 0.996 | 0.57 | 0.47 | 0 | 1.27 | 0.80 | 0.00 |
-| Theatre registers | recall lossless slides | 1,311 | 0.997 | 0.88 | 0.97 | 0 | 1.04 | 0.29 | 0.00 |
-| Theatre registers | recall compact slides (q90) | 596 | 0.995 | 0.88 | 0.97 | 0 | 1.04 | 0.29 | 0.00 |
+| Theatre registers | recall lossless slides | 1,311 | 0.997 | 0.88 | 0.96 | 0 | 1.06 | 0.30 | 0.00 |
+| Theatre registers | recall compact slides (q90) | 596 | 0.995 | 0.88 | 0.96 | 0 | 1.06 | 0.30 | 0.00 |
 | Theatre registers | h264 crf 26 | 1,159 | 0.995 | 0.95 | 0.98 | 0 | 0.28 | 0.95 | 0.00 |
 | Theatre registers | h264 crf 35 | 639 | 0.982 | 0.79 | 0.90 | 0 | 0.57 | 0.97 | 0.12 |
 | Theatre registers | av1 crf 40 | 677 | 0.994 | 0.92 | 0.95 | 0 | 0.41 | 0.93 | 0.76 |
 | Theatre registers | av1 crf 52 | 486 | 0.987 | 0.84 | 0.84 | 0 | 0.68 | 0.88 | 3.00 |
 | Theatre registers | av1 crf 63 | 324 | 0.957 | 0.50 | 0.34 | 80 | 1.60 | 0.80 | 0.76 |
-| Oracle migration | recall lossless slides | 508 | 0.999 | 0.83 | 0.94 | 0 | 2.32 | 0.39 | 0.04 |
-| Oracle migration | recall compact slides (q90) | 333 | 0.998 | 0.83 | 0.94 | 0 | 2.32 | 0.39 | 0.04 |
+| Oracle migration | recall lossless slides | 508 | 0.999 | 0.83 | 0.94 | 0 | 2.29 | 0.39 | 0.04 |
+| Oracle migration | recall compact slides (q90) | 333 | 0.998 | 0.83 | 0.94 | 0 | 2.29 | 0.39 | 0.04 |
 | Oracle migration | h264 crf 26 | 1,057 | 0.998 | 0.91 | 0.95 | 0 | 0.65 | 1.06 | 0.12 |
 | Oracle migration | h264 crf 35 | 632 | 0.992 | 0.68 | 0.80 | 0 | 1.27 | 1.22 | 0.12 |
 | Oracle migration | av1 crf 40 | 550 | 0.999 | 0.88 | 0.88 | 0 | 0.77 | 1.01 | 0.16 |
@@ -123,9 +123,9 @@ After rendering, semantic beats uniform on all three clips. Against reconstructi
 
 | Clip | Length (s) | Encode (s) | Decode (s) | Decode / length | Peak GPU (GB) | Minimum size (KB) | Word difference after speech coding |
 |---|---|---|---|---|---|---|---|
-| Query optimization | 67.9 | 39 | 162 | 2.4x | 4.3 | 460 | 3.0% |
-| Theatre registers | 68.8 | 42 | 162 | 2.4x | 4.3 | 1,310 | 8.8% |
-| Oracle migration | 68.0 | 36 | 166 | 2.4x | 4.3 | 507 | 0.7% |
+| Query optimization | 67.9 | 39 | 171 | 2.5x | 4.3 | 460 | 3.0% |
+| Theatre registers | 68.8 | 42 | 170 | 2.5x | 4.3 | 1,310 | 8.8% |
+| Oracle migration | 68.0 | 36 | 176 | 2.6x | 4.3 | 507 | 0.7% |
 
 The last column compares automatic transcripts before and after speech coding. It is not an error rate against a human transcript.
 

@@ -18,6 +18,20 @@ def load(path):
     return z, man
 
 
+def place(slide, patch, box, ring=2):
+    """Put the speaker box on the slide. The encoder's box includes a small safety ring that can
+    hold pixels of the slide shown in the reference image, so the ring is filled from the current slide."""
+    x, y, w, h = box
+    H, W = slide.shape[:2]
+    f = slide.copy()
+    f[y:y + h, x:x + w] = patch
+    if x > 0: f[y:y + h, x:x + ring] = f[y:y + h, x - 1:x]
+    if x + w < W: f[y:y + h, x + w - ring:x + w] = f[y:y + h, x + w:x + w + 1]
+    if y > 0: f[y:y + ring, x:x + w] = f[y - 1:y, x:x + w]
+    if y + h < H: f[y + h - ring:y + h, x:x + w] = f[y + h:y + h + 1, x:x + w]
+    return f
+
+
 def decode(package, out, portrait, limit=None):
     from . import face
     t0 = time.time()
@@ -46,9 +60,7 @@ def decode(package, out, portrait, limit=None):
                 except (RuntimeError, StopIteration):      # show the still image and count it
                     gen = None
             frozen += gen is None
-            f = states[k][1].copy()
-            f[y:y + h, x:x + w] = box
-            v.write(f)
+            v.write(place(states[k][1], box, (x, y, w, h)))
         v.close()
     s = time.time() - t0
     return dict(frames=n, frozen_frames=frozen, seconds=round(s, 1), real_time_factor=round(s / (n / man["fps"]), 2))
