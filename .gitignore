@@ -11,3 +11,9 @@ latex/*.nav
 latex/*.out
 latex/*.snm
 latex/*.toc
+
+# private notes and tools, kept on this computer only
+handoff/
+PROJECT_HANDOFF.txt
+voice/
+*.csv
