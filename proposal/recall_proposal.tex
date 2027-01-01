@@ -1,0 +1,160 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.5cm,top=1.3cm,bottom=1.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1F4E9A}
+\definecolor{soft}{HTML}{EAF0FA}
+\definecolor{warm}{HTML}{D9822B}
+\definecolor{mute}{HTML}{6B7280}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\setlist{nosep,leftmargin=1.3em,topsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\captionsetup{font=footnotesize,labelfont={bf,color=accent},skip=3pt}
+\pagestyle{plain}
+
+% ---------------------------------------------------------------
+% Diagram slot: shows the image if the file exists, otherwise a
+% placeholder box.  Usage: \diagram{file.png}{width}{placeholder height}
+% Export the Mermaid diagrams from mermaid.live as PNG and put them
+% next to this .tex file (arch.png, loop.png, timeline.png).
+% ---------------------------------------------------------------
+\newcommand{\diagram}[3]{%
+  \IfFileExists{#1}%
+    {\includegraphics[width=#2,height=#3,keepaspectratio]{#1}}%
+    {\fcolorbox{mute}{soft}{\parbox[c][#3][c]{\dimexpr#2-2\fboxsep-2\fboxrule}{\centering\small\color{mute}%
+      Place \texttt{#1} here\\(export from mermaid.live)}}}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{accent} Recall: Preserve Lecture Meaning with Adaptive Semantic Compression}\\[3pt]
+  {\normalsize SIC GenAI Hackathon 2026 \textemdash{} Problem 3: Semantic Media Codec}\\[2pt]
+  {\small\textbf{Team:} [Name] \quad|\quad \textbf{Members:} [Member 1], [Member 2], [Member 3] \quad|\quad \textbf{College:} [College]}
+\end{center}
+\vspace{-5pt}
+{\color{accent}\rule{\linewidth}{0.8pt}}
+
+\section{Problem and Scope}
+Recorded lectures convey information through speech, slide content, timing and the speaker's expressions. Conventional codecs already compress repeated visual content efficiently. Recall investigates whether explicitly representing these components can offer a useful alternative trade-off between storage, viewing quality and reconstruction compute.
+
+Our first prototype targets \textbf{60--90-second, fixed-layout lecture recordings} with one largely frontal speaker and static slide states. This gives a defined application in educational archives while keeping reconstruction achievable on student hardware. Board writing, large hand gestures, moving cameras and embedded videos are outside the initial scope.
+
+\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{Research question:} \emph{Can semantic-weighted, reconstruction-guided allocation of motion samples preserve meaningful speaker behaviour better than uniform or reconstruction-only sampling at the same total package size?}}}
+
+\section{System Overview}
+Recall converts each recording into a package stored independently of the original, then reconstructs a continuous audio-visual clip (Figure~\ref{fig:arch}).
+
+\begin{figure}[h]
+\centering
+\diagram{arch.png}{\linewidth}{4.6cm}
+\caption{Recall architecture. The decoder sees only the package and shared pretrained models, never the original clip.}
+\label{fig:arch}
+\end{figure}
+
+\textbf{Encoder.} faster-whisper extracts timestamped speech, and OpenCV detects slide changes. Each detected slide state is stored as a lossless WebP image with its timing. A speaker reference image and facial-motion parameters extracted with LivePortrait represent the presenter. A versioned JSON manifest records the transcript, layout, timeline and asset references.
+\textbf{Decoder.} It receives only the package and shared pretrained models, rebuilds the slide timeline, animates the speaker, restores the speech track and composites the result with FFmpeg.
+
+\textbf{What we keep and what we drop.} We keep speech, slide content, timing, identity references and selected motion information. We do not store every original frame; the decoder reconstructs the presenter's appearance between the motion samples we keep. Background detail and sensor noise are not reconstruction priorities.
+
+\section{Proposed Innovation: Semantic-Weighted, Reconstruction-Guided Allocation}
+The encoder \textbf{evaluates its own reconstruction} before deciding where to spend additional bytes. Essential slide and speech assets are stored first, and \textbf{validation checks} cover slide completeness, transition timing and speech preservation. If these assets exceed the requested budget, Recall reports the minimum required size rather than silently leaving content out. The remaining budget is allocated by a refinement loop with a fixed limit on passes (Figure~\ref{fig:loop}).
+
+\begin{minipage}[t]{0.55\linewidth}
+\vspace{0pt}
+\begin{enumerate}
+  \item \textbf{Estimate importance.} Combine proximity to slide changes, transcript keyword locations, and pauses or emphasis detected in the original audio. Parameters are fixed on development clips before testing.
+  \item \textbf{Reconstruct a preview} from sparse facial-motion samples.
+  \item \textbf{Identify errors.} Measure facial-motion reconstruction error and discontinuity, weighted by semantic importance.
+  \item \textbf{Test additions.} Try a limited set of extra motion samples and keep the one with the \textbf{largest weighted error reduction per added byte}.
+  \item \textbf{Stop and record} at the storage budget or pass limit. Every decision is logged; the loop's cost is counted in encoder profiling.
+\end{enumerate}
+\smallskip
+This tests whether preserving expressions around important statements improves the experience more than spreading samples evenly (Figure~\ref{fig:timeline}). The error scores are proxies, so we will check them against human judgements.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}
+\centering
+\diagram{loop.png}{\linewidth}{7.2cm}
+\captionof{figure}{Allocation loop.}
+\label{fig:loop}
+\end{minipage}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=0.215cm,y=1cm]
+  \def\T{72}
+  \node[anchor=east,font=\scriptsize] at (-1,2.05) {Slides};
+  \node[anchor=east,font=\scriptsize] at (-1,1.45) {Importance};
+  \node[anchor=east,font=\scriptsize] at (-1,0.75) {Uniform};
+  \node[anchor=east,font=\scriptsize] at (-1,0.25) {Semantic-weighted};
+  \foreach \a/\b/\n in {0/18/S1,18/41/S2,41/58/S3,58/72/S4}{
+    \draw[draw=accent!70,fill=soft] (\a,1.9) rectangle (\b,2.2);
+    \node[font=\tiny,text=accent] at ({(\a+\b)/2},2.05) {\n};
+  }
+  \fill[warm!25] plot[smooth,domain=0:\T,samples=120] (\x,{1.2+0.5*exp(-((\x-18)^2)/8)+0.42*exp(-((\x-41)^2)/8)+0.45*exp(-((\x-58)^2)/8)+0.32*exp(-((\x-30)^2)/5)}) -- (\T,1.2) -- (0,1.2) -- cycle;
+  \draw[warm,thick] plot[smooth,domain=0:\T,samples=120] (\x,{1.2+0.5*exp(-((\x-18)^2)/8)+0.42*exp(-((\x-41)^2)/8)+0.45*exp(-((\x-58)^2)/8)+0.32*exp(-((\x-30)^2)/5)});
+  \node[font=\tiny,text=warm,anchor=south] at (30,1.55) {key term};
+  \draw[mute!50] (0,0.75)--(\T,0.75);
+  \foreach \x in {2,6,...,70} \fill[mute] (\x,0.75) circle (2.2pt);
+  \draw[mute!50] (0,0.25)--(\T,0.25);
+  \foreach \x in {4,11,16,17.5,19,20.5,28.5,30,31.5,39,40.5,42,43.5,50,56.5,58,59.5,67} \fill[warm] (\x,0.25) circle (2.2pt);
+  \draw[mute,-{Stealth[length=1.5mm]}] (0,-0.05)--(\T+1.5,-0.05);
+  \foreach \t in {0,15,30,45,60}{\draw[mute] (\t,-0.05)--++(0,-0.08); \node[font=\tiny,text=mute,below] at (\t,-0.1) {\t\,s};}
+\end{tikzpicture}
+\caption{Schematic of the planned allocation timeline (illustrative, not measured data). At the same number of motion samples, semantic-weighted allocation concentrates them around slide changes and emphasised statements.}
+\label{fig:timeline}
+\end{figure}
+
+\section{Evaluation Plan}
+We compare \textbf{uniform sampling, reconstruction-only allocation and semantic-weighted allocation}, using the same decoder and the same total package budgets, on held-out clips.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}X@{}}
+\toprule
+\textbf{Dimension} & \textbf{Planned evidence}\\
+\midrule
+Meaning preservation & Checklist of slide text, numbers, negations and key claims; WER of reconstructed speech against manually checked transcripts\\
+Continuity & Identity consistency, motion jumps, flicker, slide-transition errors, frozen-output duration\\
+Audio--video sync & Speech-to-lip offset and interruptions\\
+Viewing experience & Blind ratings of meaning, smoothness and natural speaker behaviour; raters don't know the method, and clips are shown in random order\\
+Storage efficiency & Bytes allocated to slides, audio, motion and metadata, across at least three budgets\\
+Compute & Encoder and decoder processing time, memory use, hardware, real-time factor\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Motion-data efficiency is compared across our three allocation methods. Whole-package size and output quality are also compared with \textbf{H.264/AV1} at similar semantic and perceptual quality. Shared model storage is reported separately. We will report unfavourable results as well as improvements.
+
+\section{Continuity and Risk Handling}
+Keeping the original speech avoids the timing changes TTS would introduce, but sync with the reconstructed mouth motion still has to be measured. If animation fails, the decoder may briefly show a still reference image. Those intervals count as freezes and stay in the human evaluation.
+
+\section{Feasibility, Timeline and Team}
+We aim to run offline on one consumer or Colab GPU, using pretrained components without training a foundation model. Early experiments will check memory and runtime. Recordings use consenting participants, and model licenses will be documented.
+
+\begin{center}
+\diagram{timeline.png}{\linewidth}{3.2cm}
+\end{center}
+
+\textbf{Roles:} [Member 1] encoding and allocation \textperiodcentered{} [Member 2] reconstruction and synchronization \textperiodcentered{} [Member 3] integration, evaluation and profiling.
+
+\section{Deliverables and Demonstration}
+A reusable encode/decode library and documented package schema; a reproducible evaluation suite with size--quality--compute curves; a technical report; and a demo showing the original, then the reconstruction, then an \textbf{allocation timeline} explaining where extra bytes improved the result.
+
+\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{Recall's contribution is a measurable method for deciding which information should survive compression in order to preserve the lecture experience.}}}
+
+\end{document}

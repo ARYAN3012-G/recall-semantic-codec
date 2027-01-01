@@ -1,0 +1,11 @@
+{
+ "licence": "CC BY 2.0 BE, https://creativecommons.org/licenses/by/2.0/be/deed.en",
+ "credit": "FOSDEM 2021 video recordings, https://video.fosdem.org/2021/ (excerpts trimmed and re-encoded)",
+ "clips": {
+  "query_optimization":  {"split":"test","source":"D.postgresql/postgres_query_optimization.mp4","raw":22,"start":13.0,"end":80.9,"box":[982,0,298,168]},
+  "theatre_registers":   {"split":"test","source":"D.research/open_research_crowdsourcing_dh.mp4","raw":1,"start":17.0,"end":85.8,"box":[1042,572,238,133]},
+  "oracle_migration":    {"split":"test","source":"D.postgresql/postgres_migrating_from_oracle.mp4","raw":21,"start":65.0,"end":133.0,"box":[1066,560,214,160]},
+  "git_tooling":         {"split":"dev","source":"D.postgresql/postgres_development_environment.mp4","raw":20,"start":43.0,"end":107.0,"box":[994,590,215,120]},
+  "docusaurus":          {"split":"dev","source":"D.docs/ttddocusaurus.mp4","raw":15,"start":46.5,"end":110.0,"box":[971,547,309,173]}
+ }
+}

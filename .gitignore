@@ -1,0 +1,7 @@
+.venv/
+third_party/
+tmp/
+runs/
+__pycache__/
+*.pyc
+.streamlit/

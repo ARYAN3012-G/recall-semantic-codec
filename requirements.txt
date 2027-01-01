@@ -1,0 +1,20 @@
+# Install PyTorch with CUDA first: https://pytorch.org/get-started/locally/
+torch
+torchvision
+numpy
+opencv-python
+faster-whisper
+imageio-ffmpeg
+huggingface_hub
+pyyaml
+scikit-image
+imageio
+tqdm
+rich
+tyro
+pykalman
+onnx
+onnxruntime
+matplotlib
+pandas
+streamlit
