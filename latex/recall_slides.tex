@@ -24,16 +24,17 @@
 \newcommand{\who}[2]{\begingroup\setlength{\fboxsep}{3mm}\colorbox{white}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\color{deep}#1}\\[1mm]{\small\color{ink}#2}}}\endgroup}
 \begin{document}
 
-{\setbeamercolor{background canvas}{bg=deep}\setbeamertemplate{footline}{}
+{\setbeamertemplate{background canvas}{\includegraphics[width=\paperwidth,height=\paperheight]{img/cover.png}}\setbeamertemplate{footline}{}
 \begin{frame}[plain]
-\color{white}
-\vspace{12mm}
-{\rmfamily\bfseries\fontsize{40}{44}\selectfont Recall\par}\vspace{3mm}
-{\Large Keep the meaning of a lecture, not every pixel\par}\vspace{3mm}
-{\color{mist}A semantic media codec: it stores the slides, the voice and the speaker's motion,\\then AI rebuilds the full video.\par}\vspace{14mm}
+\color{white}\vspace{6mm}
+\begin{minipage}{.5\textwidth}\raggedright
+{\rmfamily\bfseries\fontsize{44}{48}\selectfont Recall\par}\vspace{3mm}
+{\Large Keep the meaning of a lecture,\\not every pixel\par}\vspace{3mm}
+{\small\color{mist}A semantic codec: store the slides, the voice and\\the speaker's motion, then let AI rebuild the video.\par}\vspace{11mm}
 {\large\bfseries\color{gold}Team Astra, IIITDM Kurnool\par}\vspace{1.5mm}
-{G. Deepak Desai \textbar{} G. Aryan Rajesh \textbar{} A. Manoj Kumar\par}\vspace{1.5mm}
-{\small\color{mist}SIC GenAI Hackathon, Problem 3: Semantic Media Codec\par}
+{\footnotesize G. Deepak Desai \textbar{} G. Aryan Rajesh \textbar{} A. Manoj Kumar\par}\vspace{1.5mm}
+{\scriptsize\color{mist}SIC GenAI Hackathon, Problem 3\par}
+\end{minipage}
 \end{frame}}
 
 \begin{frame}{A lecture is slides, a voice and a face: store those}
