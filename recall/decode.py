@@ -32,7 +32,7 @@ def place(slide, patch, box, ring=2):
     return f
 
 
-def decode(package, out, portrait, limit=None):
+def decode(package, out, portrait, limit=None, progress=None):
     from . import face
     t0 = time.time()
     z, man = load(package)
@@ -61,6 +61,8 @@ def decode(package, out, portrait, limit=None):
                     gen = None
             frozen += gen is None
             v.write(place(states[k][1], box, (x, y, w, h)))
+            if progress and i % 10 == 0:
+                progress((i + 1) / n)
         v.close()
     s = time.time() - t0
     return dict(frames=n, frozen_frames=frozen, seconds=round(s, 1), real_time_factor=round(s / (n / man["fps"]), 2))

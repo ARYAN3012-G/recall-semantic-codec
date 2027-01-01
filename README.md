@@ -21,6 +21,8 @@ negations, vocal emphasis and pauses. If a budget is too small for the slides an
 
 **[Interactive website](index.html):** download the repository and open `index.html`. It plays the original and rebuilt lectures together, and needs no installation.
 
+**Live demo:** `streamlit run app.py` (or double-click `live_demo.bat` on Windows) opens a page where you upload your own lecture, get the `.recall` file and watch the rebuilt video.
+
 ## Results
 
 ![Motion error at important moments](results/allocation_error.png)
@@ -54,12 +56,12 @@ python scripts/analyse_clips.py                      # analysis and codec baseli
 python scripts/evaluate.py query_optimization theatre_registers oracle_migration
 python scripts/figures.py
 python scripts/make_site.py                          # website data, then open index.html
-streamlit run app.py                                 # plain results viewer
+streamlit run app.py                                 # live demo: upload a lecture, get the package and rebuilt video
 ```
 
 ## Limits
 
-- Fixed layout only: one mostly front-facing speaker in a box whose position is given with `--box`. Hands and moving cameras are not reproduced.
+- Fixed layout only: one mostly front-facing speaker in a fixed box. The box is found automatically; check it, or give it with `--box`. Hands and moving cameras are not reproduced.
 - Decoding is offline: about 2.5 times the video length on an RTX 4070 Laptop GPU.
 - AV1 can reach smaller files than Recall, with lower face quality, and keeps head pose more exactly at similar sizes.
 - Lip and pose scores use LivePortrait's own motion extractor, which may favour Recall. Identity uses a separate model (SFace).

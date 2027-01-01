@@ -121,10 +121,13 @@
   </section>
 
   <section class="run">
-    <h2>Three commands</h2>
+    <h2>Use your own lecture</h2>
+    <p class="lead">The live demo takes your video, finds the speaker, makes the package and rebuilds the lecture. It needs an NVIDIA GPU, so it runs on your computer and not on this page. A 20-second part took 75&nbsp;seconds on a laptop RTX&nbsp;4070.</p>
     <div class="term">
-      <pre><code translate="no">python -m recall encode lecture.mp4 lecture.recall --box 982,0,298,168 --budget 462000
-python -m recall inspect lecture.recall
+      <pre><code translate="no">streamlit run app.py
+
+# or without the page
+python -m recall encode lecture.mp4 lecture.recall --budget 462000
 python -m recall decode lecture.recall rebuilt.mp4</code></pre>
       <button type="button" id="copy">Copy commands</button>
     </div>

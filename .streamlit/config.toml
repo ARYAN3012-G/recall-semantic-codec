@@ -1,0 +1,17 @@
+[server]
+address = "localhost"
+maxUploadSize = 500
+headless = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[theme]
+base = "dark"
+primaryColor = "#f2b134"
+backgroundColor = "#0a2b29"
+secondaryBackgroundColor = "#143f3c"
+textColor = "#ffffff"

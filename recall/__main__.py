@@ -9,7 +9,7 @@ def main():
     s = p.add_subparsers(dest="cmd", required=True)
     e = s.add_parser("encode")
     e.add_argument("video"); e.add_argument("package")
-    e.add_argument("--box", required=True, help="speaker box: x,y,w,h in pixels")
+    e.add_argument("--box", help="speaker box: x,y,w,h in pixels (found automatically if left out)")
     e.add_argument("--budget", type=int, required=True, help="maximum package size in bytes")
     e.add_argument("--method", default="semantic", choices=["semantic", "reconstruction", "uniform"])
     e.add_argument("--slide-quality", type=int, default=101, help="101 = lossless (default), 1-100 = lossy WebP")
@@ -28,8 +28,12 @@ def main():
     from .face import Portrait
     if a.cmd == "encode":
         from .encode import BudgetTooSmall, analyse, pack
+        from .layout import suggest_box
+        box = [int(v) for v in a.box.split(",")] if a.box else suggest_box(a.video)[0]
+        if box is None:
+            sys.exit("No speaker found. Give the speaker box with --box x,y,w,h")
         try:
-            data, log = pack(analyse(a.video, [int(v) for v in a.box.split(",")], Portrait(),
+            data, log = pack(analyse(a.video, box, Portrait(),
                                      slide_quality=a.slide_quality), a.budget, a.method)
         except BudgetTooSmall as err:
             sys.exit(str(err))

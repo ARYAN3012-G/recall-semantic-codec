@@ -133,12 +133,13 @@ The last column compares automatic transcripts before and after speech coding. I
 
 - Lip and pose scores use LivePortrait's own extractor, which also drives our renderer, so they may favour Recall. Identity uses a separate model, SFace.
 - There is no human evaluation yet, and only three test clips.
-- The speaker box is given by hand. Hands, moving cameras and embedded videos are not reproduced.
+- The speaker box is suggested automatically from the face and the straight borders around it. On the five clips used to build this step it overlaps the true box by 99% or more.
+  On six new FOSDEM talks, checked by eye, five were right and one was slightly short at the top, so the user should check it. Hands, moving cameras and embedded videos are not reproduced.
 - The rebuilt face has a slight pink tint. Decoding is slower than real time. Model weights are not counted in package size.
 
 ## 9. Future work
 
-Faster decoding, automatic layout detection, a neural speech codec, more speakers and a blind human study.
+Faster decoding, more layouts, a neural speech codec, more speakers and a blind human study.
 
 ## 10. Conclusion
 

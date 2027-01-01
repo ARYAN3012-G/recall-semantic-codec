@@ -4,7 +4,8 @@ tmp/
 runs/
 __pycache__/
 *.pyc
-.streamlit/
+.streamlit/*
+!.streamlit/config.toml
 latex/*.aux
 latex/*.log
 latex/*.nav
